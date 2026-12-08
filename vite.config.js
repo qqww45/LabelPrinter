@@ -1,8 +1,22 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import {
+  BAIDU_DATE_UPDATE_PLACEHOLDER,
+  getBaiduDateUpdate
+} from './src/utils/baiduDateUpdate.js'
+
+function baiduDateUpdateHtmlPlugin() {
+  return {
+    name: 'baidu-date-update',
+    transformIndexHtml(html) {
+      const date = getBaiduDateUpdate()
+      return html.replaceAll(BAIDU_DATE_UPDATE_PLACEHOLDER, date)
+    }
+  }
+}
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), baiduDateUpdateHtmlPlugin()],
   server: {
     // 本机 Node 把 localhost 只绑到 ::1，而连 ::1 会被系统拒绝（EACCES）。
     // 浏览器再去连 127.0.0.1 就会得到 ERR_CONNECTION_REFUSED。
