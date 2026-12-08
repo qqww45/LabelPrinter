@@ -11,6 +11,7 @@ import {
   getSeoRoutePayload,
   serializeJsonLdScripts
 } from '../src/content/seoStatic.js'
+import { renderStaticSeoFooterHtml } from '../src/utils/siteBeian.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distIndex = path.join(root, 'dist', 'index.html')
@@ -108,9 +109,10 @@ function patchJsonLd(html, jsonLdBlocks) {
 }
 
 function patchBody(html, bodyHtml) {
+  const body = `${bodyHtml.trim()}\n  ${renderStaticSeoFooterHtml()}`
   return html.replace(
     /<!-- SEO_BODY_START -->[\s\S]*?<!-- SEO_BODY_END -->/,
-    `<!-- SEO_BODY_START -->\n  ${bodyHtml.trim()}\n  <!-- SEO_BODY_END -->`
+    `<!-- SEO_BODY_START -->\n  ${body}\n  <!-- SEO_BODY_END -->`
   )
 }
 

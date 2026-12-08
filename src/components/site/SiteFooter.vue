@@ -11,11 +11,11 @@
       <p class="footer-note">{{ t('开源工具，数据只留在本机浏览器；边缘部署，免安装。') }}</p>
       <p class="footer-beian">
         <a
-          href="https://beian.miit.gov.cn/#/Integrated/recordQuery"
+          :href="ICP_BEIAN_URL"
           target="_blank"
           rel="noopener noreferrer"
-          title="工业和信息化部 ICP/IP 地址/域名信息备案管理系统"
-        >粤ICP备20041194号-2</a>
+          :title="ICP_BEIAN_LINK_TITLE"
+        >{{ ICP_BEIAN_NUMBER }}</a>
       </p>
     </div>
   </footer>
@@ -24,6 +24,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { REPO_URL } from '../../utils/site'
+import { ICP_BEIAN_LINK_TITLE, ICP_BEIAN_NUMBER, ICP_BEIAN_URL } from '../../utils/siteBeian'
 import { useI18n } from '../../utils/i18n'
 
 import { MARKETING_HOME } from '../../utils/siteNav'

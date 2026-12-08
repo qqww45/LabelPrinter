@@ -160,11 +160,11 @@
 
     <footer class="gate-beian">
       <a
-        href="https://beian.miit.gov.cn/#/Integrated/recordQuery"
+        :href="ICP_BEIAN_URL"
         target="_blank"
         rel="noopener noreferrer"
-        title="工业和信息化部 ICP/IP 地址/域名信息备案管理系统"
-      >粤ICP备20041194号-2</a>
+        :title="ICP_BEIAN_LINK_TITLE"
+      >{{ ICP_BEIAN_NUMBER }}</a>
     </footer>
   </div>
 </template>
@@ -172,6 +172,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from '../utils/i18n'
+import { ICP_BEIAN_LINK_TITLE, ICP_BEIAN_NUMBER, ICP_BEIAN_URL } from '../utils/siteBeian'
 
 const { t } = useI18n()
 const emit = defineEmits(['skip', 'create', 'quickstart', 'scene-pack'])

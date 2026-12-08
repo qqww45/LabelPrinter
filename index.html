@@ -263,7 +263,8 @@
       border: 0;
     }
     html.site-ready #seo-product-shots,
-    html.site-ready #seo-static-main {
+    html.site-ready #seo-static-main,
+    html.site-ready #seo-static-footer {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -273,6 +274,45 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+    .seo-static-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 32px;
+      text-align: center;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .seo-static-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-bottom: 10px;
+    }
+    .seo-static-footer-nav a {
+      color: #475569;
+      text-decoration: none;
+    }
+    .seo-static-footer-nav a:hover {
+      color: #2563eb;
+    }
+    .seo-static-footer-beian {
+      margin: 0;
+      font-size: 12px;
+    }
+    .seo-static-footer-beian a {
+      color: #64748b;
+      text-decoration: none;
+    }
+    html[data-theme="dark"] .seo-static-footer {
+      color: #94a3b8;
+      border-top-color: rgba(148, 163, 184, 0.16);
+    }
+    html[data-theme="dark"] .seo-static-footer-nav a {
+      color: #cbd5e1;
     }
   </style>
   <!-- 阻塞加载：画加载屏之前写上 data-theme。文件在 public/，构建不会改内容或文件名。 -->
@@ -312,6 +352,19 @@
     <img src="/marketing/sample-waybill.jpg" width="800" height="530" alt="快递面单打印预览" />
     <img src="/marketing/hero-label-stickers.jpg" width="1200" height="320" alt="多种标签模板预览" />
   </section>
+  <footer id="seo-static-footer" class="seo-static-footer" lang="zh-CN">
+    <nav class="seo-static-footer-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/templates">模板库</a>
+      <a href="/help">帮助</a>
+      <a href="/use-cases/price-tag">价签场景</a>
+      <a href="/en">English</a>
+      <a href="/privacy">隐私说明</a>
+    </nav>
+    <p class="seo-static-footer-beian">
+      <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" target="_blank" rel="noopener noreferrer" title="工业和信息化部 ICP/IP 地址/域名信息备案管理系统">粤ICP备20041194号-2</a>
+    </p>
+  </footer>
   <!-- SEO_BODY_END -->
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
