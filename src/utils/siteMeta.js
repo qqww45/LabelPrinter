@@ -6,6 +6,9 @@ import { canonicalUrlForRoute } from './siteCanonical.js'
 export const OG_IMAGE_URL = `${OFFICIAL_SITE_ORIGIN}/marketing/hero-app-editor.jpg`
 export const OG_IMAGE_TYPE = 'image/jpeg'
 
+/** 百度 SEO 页面更新时间（index.html / prerender 静态 head，与 applyRouteSiteMeta 无关） */
+export const BAIDU_DATE_UPDATE = '2026-12-08'
+
 const HOME_TITLE = '签立方：免费在线标签打印，可免费 AI排版'
 const HOME_DESCRIPTION =
   '免费标签打印工具签立方。导入 Excel，按行打价签、条码和面单。可免费 AI排版，不用填密钥；再批量打印或导出 PDF。数据留在浏览器。'
