@@ -6,7 +6,7 @@ import {
   OFFICIAL_SITE_URL,
   STALE_OFFICIAL_HOST
 } from '../src/utils/site.js'
-import { BAIDU_DATE_UPDATE } from '../src/utils/siteMeta.js'
+import { BAIDU_DATE_UPDATE_PLACEHOLDER } from '../src/utils/siteMeta.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -82,8 +82,8 @@ assert(fs.existsSync(path.join(root, 'public/favicon.ico')), 'public/favicon.ico
 assert(fs.existsSync(path.join(root, 'public/ai.txt')), 'public/ai.txt must exist')
 assert(fs.existsSync(path.join(root, 'public/404.html')), 'public/404.html must exist')
 assert(
-  indexHtml.includes(`<meta name="dateUpdate" content="${BAIDU_DATE_UPDATE}" />`),
-  'index.html must include Baidu dateUpdate meta'
+  indexHtml.includes(`<meta name="dateUpdate" content="${BAIDU_DATE_UPDATE_PLACEHOLDER}" />`),
+  'index.html must include Baidu dateUpdate meta placeholder (stamped at build)'
 )
 assert(indexHtml.includes('SEO_BODY_START'), 'index.html prerender body markers')
 assert(indexHtml.includes('hreflang="zh-CN"'), 'hreflang zh-CN on home shell')

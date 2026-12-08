@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { baiduDateUpdateMetaTag, getBaiduDateUpdate } from '../src/utils/baiduDateUpdate.js'
 import { ROUTE_SITE_META, canonicalUrlForPath } from '../src/utils/siteMeta.js'
 import { OFFICIAL_SITE_ORIGIN, OFFICIAL_SITE_URL } from '../src/utils/site.js'
 import {
@@ -48,6 +49,10 @@ function patchHead(html, meta, routePath) {
   out = out.replace(
     /<meta name="description" content="[^"]*" \/>/,
     `<meta name="description" content="${meta.description}" />`
+  )
+  out = out.replace(
+    /<meta name="dateUpdate" content="[^"]*" \/>/,
+    baiduDateUpdateMetaTag(getBaiduDateUpdate())
   )
   out = out.replace(
     /<meta property="og:title" content="[^"]*" \/>/,

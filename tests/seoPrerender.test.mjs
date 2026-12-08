@@ -3,7 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PRERENDER_PATHS } from '../src/content/seoStatic.js'
 import { ICP_BEIAN_NUMBER, ICP_BEIAN_URL } from '../src/utils/siteBeian.js'
-import { BAIDU_DATE_UPDATE, ROUTE_SITE_META } from '../src/utils/siteMeta.js'
+import { BAIDU_DATE_UPDATE_META_RE } from '../src/utils/baiduDateUpdate.js'
+import { ROUTE_SITE_META } from '../src/utils/siteMeta.js'
 import { OFFICIAL_SITE_ORIGIN, OFFICIAL_SITE_URL } from '../src/utils/site.js'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -70,10 +71,7 @@ for (const routePath of PRERENDER_PATHS) {
     assert(html.includes('内置模板') || html.includes('模板'), 'templates distinct body')
   }
 
-  assert(
-    html.includes(`<meta name="dateUpdate" content="${BAIDU_DATE_UPDATE}" />`),
-    `${routePath} Baidu dateUpdate meta`
-  )
+  assert(BAIDU_DATE_UPDATE_META_RE.test(html), `${routePath} Baidu dateUpdate meta (YYYY-MM-DD)`)
   assert(html.includes(ICP_BEIAN_NUMBER), `${routePath} static ICP beian in HTML`)
   assert(html.includes(ICP_BEIAN_URL), `${routePath} MIIT beian link in HTML`)
   assert(html.includes('id="seo-static-footer"'), `${routePath} static SEO footer`)
