@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PRERENDER_PATHS } from '../src/content/seoStatic.js'
+import { ICP_BEIAN_NUMBER, ICP_BEIAN_URL } from '../src/utils/siteBeian.js'
 import { ROUTE_SITE_META } from '../src/utils/siteMeta.js'
 import { OFFICIAL_SITE_ORIGIN, OFFICIAL_SITE_URL } from '../src/utils/site.js'
 
@@ -68,6 +69,13 @@ for (const routePath of PRERENDER_PATHS) {
   if (routePath === '/templates') {
     assert(html.includes('内置模板') || html.includes('模板'), 'templates distinct body')
   }
+
+  assert(html.includes(ICP_BEIAN_NUMBER), `${routePath} static ICP beian in HTML`)
+  assert(html.includes(ICP_BEIAN_URL), `${routePath} MIIT beian link in HTML`)
+  assert(html.includes('id="seo-static-footer"'), `${routePath} static SEO footer`)
+  const appIdx = html.indexOf('<div id="app"')
+  const beianIdx = html.indexOf(ICP_BEIAN_NUMBER)
+  assert(beianIdx > -1 && beianIdx < appIdx, `${routePath} beian before #app (no Vue required)`)
 }
 
 assert(bodies.size >= 3, 'distinct h1 across routes')
